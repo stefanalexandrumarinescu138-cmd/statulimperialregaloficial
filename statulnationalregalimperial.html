@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statul Național Regal Imperial Român — Al Doilea Regat al României (2050)</title>
+    <style>
+        /* ===== VARIABILE CROMATICE: CYBER REGAL-IMPERIAL ===== */
+        :root {
+            --bg-obsidian: #070a10;
+            --bg-panel: #0f1522;
+            --bg-card: #141c2d;
+            --gold: #d4af37;
+            --gold-bright: #f4d35e;
+            --cyan: #00d4ff;
+            --cyan-glow: rgba(0, 212, 255, 0.35);
+            --gold-glow: rgba(212, 175, 55, 0.35);
+            --text-main: #eef2f9;
+            --text-muted: #9aa7bd;
+            --border-subtle: rgba(212, 175, 55, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-obsidian);
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(0, 212, 255, 0.08), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.08), transparent 40%);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== MENIU SUS FIX ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(7, 10, 16, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.75rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--gold-bright);
+            font-weight: 800;
+            letter-spacing: 1px;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            background: linear-gradient(135deg, #161f33, #0a0e17);
+            color: var(--gold-bright);
+            font-size: 0.85rem;
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            list-style: none;
+            justify-content: flex-end;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.4rem 0.65rem;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+            border-color: rgba(0, 212, 255, 0.4);
+            background: rgba(0, 212, 255, 0.08);
+        }
+
+        /* ===== SECȚIUNEA HERO (ACASĂ) ===== */
+        .hero {
+            min-height: 100vh;
+            padding: 7.5rem 2rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            color: var(--cyan);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.35rem 0.9rem;
+            border: 1px solid rgba(0, 212, 255, 0.45);
+            border-radius: 999px;
+            background: rgba(0, 212, 255, 0.08);
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 3.8vw, 3.35rem);
+            line-height: 1.15;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff 0%, var(--gold-bright) 55%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.75rem;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #b88c1e);
+            color: #070a10;
+            box-shadow: 0 4px 18px var(--gold-glow);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(212, 175, 55, 0.55);
+        }
+
+        .btn-cyan {
+            background: transparent;
+            color: var(--cyan);
+            border: 1.5px solid var(--cyan);
+        }
+
+        .btn-cyan:hover {
+            background: rgba(0, 212, 255, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            position: relative;
+            border-radius: 16px;
+            padding: 8px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.5), rgba(0, 212, 255, 0.35));
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .hero-visual img {
+            width: 100%;
+            display: block;
+            border-radius: 10px;
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-visual img:hover {
+            transform: scale(1.015);
+        }
+
+        /* ===== STILURI GENERALE PENTRU SECȚIUNILE URMĂTOARE ===== */
+        .section {
+            padding: 5.5rem 2rem;
+            max-width: 1320px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            color: var(--cyan);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+            color: var(--gold-bright);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 0.98rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--cyan);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 212, 255, 0.18);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .card-body {
+            padding: 1rem 1.15rem;
+        }
+
+        .card-title {
+            color: var(--gold-bright);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .navbar {
+                flex-direction: column;
+                padding: 0.75rem 1rem;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .hero {
+                padding-top: 9.5rem;
+            }
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-subtitle {
+                margin: 0 auto 1.75rem;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== MENIU SUS FIX ===== -->
+    <nav class="navbar">
+        <a href="#acasa" class="brand">
+            <span class="brand-badge">II</span>
+            <span>AL DOILEA REGAT</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#acasa">Acasă</a></li>
+            <li><a href="#organizare">Organizare</a></li>
+            <li><a href="#strategie">Strategie</a></li>
+            <li><a href="#economie">Economie</a></li>
+            <li><a href="#astra-vortex">Astra Vortex</a></li>
+            <li><a href="#colossus-infra">Colossus Infra</a></li>
+            <li><a href="#tehnologie">Tehnologie</a></li>
+            <li><a href="#istorie">Istorie</a></li>
+            <li><a href="#harti">Hărți 2050</a></li>
+            <li><a href="#expocraft">Expocraft</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== STILURI EXTRA PENTRU BUTOANE INTERACTIVE & TAB-URI ===== -->
+    <style>
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            background: var(--bg-panel);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tab-btn:hover {
+            color: var(--cyan);
+            border-color: var(--cyan);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold), #b88c1e);
+            color: #070a10;
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 16px var(--gold-glow);
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .info-panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--gold);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-panel h3 {
+            color: var(--gold-bright);
+            margin-bottom: 0.6rem;
+            font-size: 1.15rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .stat-box {
+            background: rgba(7, 10, 16, 0.7);
+            border: 1px solid rgba(0, 212, 255, 0.25);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--cyan);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .expand-btn {
+            margin-top: 0.75rem;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--cyan);
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .expand-btn:hover {
+            background: rgba(0, 212, 255, 0.22);
+        }
+
+        .extra-details {
+            display: none;
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px dashed rgba(212, 175, 55, 0.35);
+            font-size: 0.85rem;
+            color: var(--text-main);
+        }
+
+        .extra-details.open {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .brand-logo-box {
+            max-width: 170px;
+            margin: 0 auto 1.25rem;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            padding: 5px;
+            box-shadow: 0 0 25px var(--gold-glow);
+            cursor: zoom-in;
+        }
+
+        .brand-logo-box img {
+            width: 100%;
+            display: block;
+            border-radius: 50%;
+        }
+
+        /* ===== LIGHTBOX (ZOOM) ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(4, 6, 10, 0.94);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 92vw;
+            max-height: 82vh;
+            border-radius: 10px;
+            border: 1.5px solid var(--gold);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
+        }
+
+        .lightbox-caption {
+            margin-top: 0.9rem;
+            color: var(--gold-bright);
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.75rem;
+            font-size: 2.2rem;
+            color: var(--gold-bright);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+
+    <!-- ===== SECȚIUNEA 1: ACASĂ (HERO) ===== -->
+    <section id="acasa" class="hero">
+        <div class="hero-container">
+            <div>
+                <span class="hero-eyebrow">Portal Oficial • Viziunea 2050</span>
+                <h1 class="hero-title">Statul Național Regal Imperial Român</h1>
+                <p class="hero-subtitle">
+                    <strong>Al Doilea Regat al României</strong> — arhitectura suverană a viitorului, care îmbină tradiția regal-imperială cu tehnologia avansată, energia strategică <em>Astra Vortex</em>, infrastructura <em>Colossus Infra</em> și ecosistemul digital <em>Expocraft</em>.
+                </p>
+
+                <div class="info-grid" style="margin-bottom: 1.75rem;">
+                    <div class="stat-box">
+                        <span class="stat-value">10</span>
+                        <span class="stat-label">Piloni Strategici</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">46</span>
+                        <span class="stat-label">Planșe & Arhive Vizuale</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">2050</span>
+                        <span class="stat-label">Orizont Național</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#strategie" class="btn btn-gold">Explorează Strategia</a>
+                    <a href="#organizare" class="btn btn-cyan">Structura Sistemului</a>
+                    <button class="btn btn-cyan" onclick="toggleDetails('hero-manifest')">Manifest Oficial ▼</button>
+                </div>
+
+                <div id="hero-manifest" class="extra-details info-panel" style="margin-top: 1.25rem;">
+                    <h3>Motto & Principii Directoare</h3>
+                    <p>Suveranitate tehnologică, unitate națională, dezvoltare industrială autonomă și continuitate istorică. Fiecare secțiune a acestui portal include planșe de înaltă rezoluție (click pentru zoom) și panouri interactive de documentare.</p>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <img src="Comunitate.png" alt="Comunitatea Expo-Intercom Popularis" onclick="openLightbox(this.src, this.alt)">
+            </div>
+        </div>
+    </section>
+	<!-- ===== SECȚIUNEA 2: ORGANIZARE & STRUCTURA SISTEMULUI ===== -->
+    <section id="organizare" class="section">
+        <div class="section-header">
+            <span class="section-tag">Arhitectura de Stat • Pilonul I</span>
+            <h2 class="section-title">Organizare & Structura Sistemului</h2>
+            <p class="section-desc">
+                Structura administrativă, lanțul decizional și ierarhia instituțională a Statului Național Regal Imperial Român. Folosește butoanele de mai jos pentru a explora fiecare nivel al sistemului.
+            </p>
+        </div>
+
+        <!-- Tab-uri interactive -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="openTab(event, 'org-sistem', 'organizare')">Organizarea Sistemului</button>
+            <button class="tab-btn" onclick="openTab(event, 'org-institutii', 'organizare')">Structura Administrativă</button>
+            <button class="tab-btn" onclick="openTab(event, 'org-ierarhie', 'organizare')">Ierarhia & Fluxul Decizional</button>
+            <button class="tab-btn" onclick="openTab(event, 'org-toate', 'organizare')">Toate Planșele (3)</button>
+        </div>
+
+        <!-- Tab 1: Organizarea Sistemului -->
+        <div id="org-sistem" class="tab-panel active">
+            <div class="card" style="max-width: 960px; margin: 0 auto;">
+                <img src="Organizarea Sistemului.png" alt="Organizarea Sistemului" style="height: auto; max-height: 540px; object-fit: contain; background: #070a10;" onclick="openLightbox(this.src, this.alt)">
+                <div class="card-body">
+                    <h3 class="card-title">Organizarea Generală a Sistemului</h3>
+                    <p class="card-text">
+                        Schema centrală de funcționare a statului, integrând puterea regal-imperială, consiliile strategice, ministerele executive, brațul industrial <em>Astra Vortex</em>, infrastructura <em>Colossus Infra</em> și rețeaua digitală <em>Expocraft</em>.
+                    </p>
+                    <button class="expand-btn" onclick="toggleDetails('org-det-1')">Detalii tehnice & roluri ▼</button>
+                    <div id="org-det-1" class="extra-details">
+                        <div class="info-grid">
+                            <div class="stat-box">
+                                <span class="stat-value">Nivel I</span>
+                                <span class="stat-label">Conducerea Regal-Imperială & Consiliul Suprem</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value">Nivel II</span>
+                                <span class="stat-label">Ministere Executive & Departamente Tehnice</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value">Nivel III</span>
+                                <span class="stat-label">Companii Strategice & Comunitate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Organizare -->
+        <div id="org-institutii" class="tab-panel">
+            <div class="card" style="max-width: 960px; margin: 0 auto;">
+                <img src="Organizare.png" alt="Organizare — Structura Administrativă" style="height: auto; max-height: 540px; object-fit: contain; background: #070a10;" onclick="openLightbox(this.src, this.alt)">
+                <div class="card-body">
+                    <h3 class="card-title">Structura Administrativă</h3>
+                    <p class="card-text">
+                        Împărțirea funcțională pe sectoare de coordonare națională, asigurând legătura directă între administrația centrală și structurile regionale.
+                    </p>
+                    <button class="expand-btn" onclick="toggleDetails('org-det-2')">Vezi responsabilitățile cheie ▼</button>
+                    <div id="org-det-2" class="extra-details">
+                        <p>Fiecare departament operează pe bază de obiective cuantificabile, raportare digitală continuă și coordonare inter-instituțională prin platforma centrală de guvernare.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Organizare (2) -->
+        <div id="org-ierarhie" class="tab-panel">
+            <div class="card" style="max-width: 960px; margin: 0 auto;">
+                <img src="Organizare (2).png" alt="Organizare (2) — Ierarhia & Fluxul Decizional" style="height: auto; max-height: 540px; object-fit: contain; background: #070a10;" onclick="openLightbox(this.src, this.alt)">
+                <div class="card-body">
+                    <h3 class="card-title">Ierarhia & Fluxul Decizional</h3>
+                    <p class="card-text">
+                        Mecanismul prin care directivele strategice sunt analizate, validate și implementate rapid în teren, menținând disciplina instituțională și eficiența operațională.
+                    </p>
+                    <button class="expand-btn" onclick="toggleDetails('org-det-3')">Vezi etapele decizionale ▼</button>
+                    <div id="org-det-3" class="extra-details">
+                        <p>1. Analiză strategică → 2. Validare în Consiliu → 3. Alocare resurse (Astra Vortex / Colossus Infra) → 4. Execuție și monitorizare în timp real.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Toate cele 3 planșe -->
+        <div id="org-toate" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Organizarea Sistemului.png" alt="Organizarea Sistemului" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Organizarea Sistemului</h3>
+                        <p class="card-text">Vedere de ansamblu asupra arhitecturii statale.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Organizare.png" alt="Organizare" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Organizare</h3>
+                        <p class="card-text">Structura administrativă și departamentele executive.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Organizare (2).png" alt="Organizare (2)" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Organizare (2)</h3>
+                        <p class="card-text">Ierarhia și fluxul decizional al sistemului.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	<!-- ===== SECȚIUNEA 3: STRATEGIA NAȚIONALĂ (14 PLANȘE) ===== -->
+    <section id="strategie" class="section">
+        <div class="section-header">
+            <span class="section-tag">Planul Strategic • Pilonul II</span>
+            <h2 class="section-title">Strategia Națională 2050</h2>
+            <p class="section-desc">
+                Programul complet de dezvoltare al celui de-al Doilea Regat al României, structurat în 14 planșe oficiale. Folosește butoanele de filtrare pentru a explora etapele strategice sau apasă pe orice planșă pentru zoom.
+            </p>
+        </div>
+
+        <!-- Filtre interactive pe categorii -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="openTab(event, 'strat-toate', 'strategie')">Toate Planșele (14)</button>
+            <button class="tab-btn" onclick="openTab(event, 'strat-viziune', 'strategie')">Viziune & Fundație (1–4)</button>
+            <button class="tab-btn" onclick="openTab(event, 'strat-dezvoltare', 'strategie')">Dezvoltare & Orașe (5–9)</button>
+            <button class="tab-btn" onclick="openTab(event, 'strat-executie', 'strategie')">Execuție & Rezultate (10–13)</button>
+        </div>
+
+        <!-- Tab 1: Toate cele 14 planșe -->
+        <div id="strat-toate" class="tab-panel active">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Strategie Nationala.png" alt="Strategie Nationala — Planșa Principală" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Planșa Principală</h3>
+                        <p class="card-text">Sinteza generală a Strategiei Naționale 2050.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 1.png" alt="Strategie Nationala 1" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 1</h3>
+                        <p class="card-text">Direcțiile fundamentale și obiectivele strategice.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 2.png" alt="Strategie Nationala 2" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 2</h3>
+                        <p class="card-text">Prioritățile naționale de reformă și modernizare.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 3.png" alt="Strategie Nationala 3" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 3</h3>
+                        <p class="card-text">Dezvoltarea teritorială și echilibrul regional.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 4.png" alt="Strategie Nationala 4" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 4</h3>
+                        <p class="card-text">Consolidarea instituțiilor și a securității naționale.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 5.png" alt="Strategie Nationala 5" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 5</h3>
+                        <p class="card-text">Modernizarea industrială și autonomia resurselor.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 6.png" alt="Strategie Nationala 6" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 6</h3>
+                        <p class="card-text">Educație, cercetare și pregătirea noii generații.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 7.png" alt="Strategie Nationala 7 — Cetatea Digitală Pitești" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 7</h3>
+                        <p class="card-text">Cetatea Digitală Pitești — pol de inovare și urbanism inteligent.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 8.png" alt="Strategie Nationala 8" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 8</h3>
+                        <p class="card-text">Digitalizarea administrației și infrastructura de date.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 9.png" alt="Strategie Nationala 9" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 9</h3>
+                        <p class="card-text">Rețelele de transport, logistică și conectivitate.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 10.png" alt="Strategie Nationala 10" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 10</h3>
+                        <p class="card-text">Energia strategică și sustenabilitatea națională.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 11.png" alt="Strategie Nationala 11" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 11</h3>
+                        <p class="card-text">Politica demografică și calitatea vieții cetățenilor.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 12.png" alt="Strategie Nationala 12" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 12</h3>
+                        <p class="card-text">Cadrul instituțional și etapele de implementare.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Strategie Nationala 13.png" alt="Strategie Nationala 13" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Strategia Națională 13</h3>
+                        <p class="card-text">Bilanțul strategic și proiecția pentru anul 2050.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Viziune & Fundație -->
+        <div id="strat-viziune" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card"><img src="Strategie Nationala.png" alt="Strategie Nationala" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Planșa Principală</h3></div></div>
+                <div class="card"><img src="Strategie Nationala 1.png" alt="Strategie Nationala 1" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 1</h3></div></div>
+                <div class="card"><img src="Strategie Nationala 2.png" alt="Strategie Nationala 2" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 2</h3></div></div>
+                <div class="card"><img src="Strategie Nationala 3.png" alt="Strategie Nationala 3" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 3</h3></div></div>
+                <div class="card"><img src="Strategie Nationala 4.png" alt="Strategie Nationala 4" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 4</h3></div></div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Dezvoltare & Orașe -->
+        <div id="strat-dezvoltare" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card"><img src="Strategie Nationala 5.png" alt="Strategie Nationala 5" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 5</h3></div></div>
+                <div class="card"><img src="Strategie Nationala 6.png" alt="Strategie Nationala 6" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 6</h3></div></div>
+                <div class="card"><img src="Strategie Nationala 7.png" alt="Strategie Nationala 7 — Cetatea Digitală Pitești" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 7 (Cetatea Digitală Pitești)</h3></div></div>
+                <div class="card"><img src="Strategie Nationala 8.png" alt="Strategie Nationala 8" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 8</h3></div></div>
+                <div class="card"><img src="Strategie Nationala 9.png" alt="Strategie Nationala 9" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 9</h3></div></div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Execuție & Rezultate -->
+        <div id="strat-executie" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card"><img src="Strategie Nationala 10.png" alt="Strategie Nationala 10" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 10</h3></div></div>
+                <div class="card"><img src="Strategie Nationala 11.png" alt="Strategie Nationala 11" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 11</h3></div></div>
+                <div class="card"><img src="Strategie Nationala 12.png" alt="Strategie Nationala 12" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 12</h3></div></div>
+                <div class="card"><img src="Strategie Nationala 13.png" alt="Strategie Nationala 13" onclick="openLightbox(this.src, this.alt)"><div class="card-body"><h3 class="card-title">Strategia Națională 13</h3></div></div>
+            </div>
+        </div>
+
+        <!-- Panou rezumat extensibil -->
+        <div class="info-panel" style="text-align: center;">
+            <h3>Etapele de Implementare ale Strategiei Naționale</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Planul este împărțit în trei cicluri majore de dezvoltare până în anul 2050.</p>
+            <button class="expand-btn" onclick="toggleDetails('strat-timeline')">Vezi calendarul strategic ▼</button>
+            <div id="strat-timeline" class="extra-details">
+                <div class="info-grid">
+                    <div class="stat-box">
+                        <span class="stat-value">Etapa I</span>
+                        <span class="stat-label">Consolidare Instituțională & Planificare (Planșele 1–4)</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">Etapa II</span>
+                        <span class="stat-label">Industrializare, Cetăți Digitale & Rețele (Planșele 5–9)</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">Etapa III</span>
+                        <span class="stat-label">Autonomie Energetică & Viziunea 2050 (Planșele 10–13)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	<!-- ===== SECȚIUNEA 4: MODELUL ECONOMIC ===== -->
+    <section id="economie" class="section">
+        <div class="section-header">
+            <span class="section-tag">Sovereign Economy • Pilonul III</span>
+            <h2 class="section-title">Modelul Economic</h2>
+            <p class="section-desc">
+                Principiile economice, sistemele de producție, gestionarea resurselor strategice și finanțarea marilor proiecte ale Statului Național Regal Imperial Român.
+            </p>
+        </div>
+
+        <!-- Tab-uri interactive -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="openTab(event, 'eco-plan-1', 'economie')">Modelul Economic I</button>
+            <button class="tab-btn" onclick="openTab(event, 'eco-plan-2', 'economie')">Modelul Economic II</button>
+            <button class="tab-btn" onclick="openTab(event, 'eco-ambele', 'economie')">Comparație & Sinteză (2)</button>
+        </div>
+
+        <!-- Tab 1: Model Economic -->
+        <div id="eco-plan-1" class="tab-panel active">
+            <div class="card" style="max-width: 960px; margin: 0 auto;">
+                <img src="Model Economic.png" alt="Modelul Economic — Structura Principală" style="height: auto; max-height: 540px; object-fit: contain; background: #070a10;" onclick="openLightbox(this.src, this.alt)">
+                <div class="card-body">
+                    <h3 class="card-title">Modelul Economic — Structura Principală</h3>
+                    <p class="card-text">
+                        Arhitectura economică suverană bazată pe producție internă, independență energetică, reinvestirea profitului strategic și echilibrul dintre sectorul de stat și inițiativa națională.
+                    </p>
+                    <button class="expand-btn" onclick="toggleDetails('eco-det-1')">Vezi pilonii economici ▼</button>
+                    <div id="eco-det-1" class="extra-details">
+                        <div class="info-grid">
+                            <div class="stat-box">
+                                <span class="stat-value">Resurse</span>
+                                <span class="stat-label">Administrare Națională & Valoare Adăugată</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value">Industrie</span>
+                                <span class="stat-label">Automatizare & Export de Tehnologie</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value">Capital</span>
+                                <span class="stat-label">Finanțare Internă pentru Infrastructură</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Model Economic 2 -->
+        <div id="eco-plan-2" class="tab-panel">
+            <div class="card" style="max-width: 960px; margin: 0 auto;">
+                <img src="Model Economic 2.png" alt="Model Economic 2 — Fluxuri & Rețele" style="height: auto; max-height: 540px; object-fit: contain; background: #070a10;" onclick="openLightbox(this.src, this.alt)">
+                <div class="card-body">
+                    <h3 class="card-title">Modelul Economic 2 — Fluxuri & Rețele Strategice</h3>
+                    <p class="card-text">
+                        Integrarea sectoarelor productive în rețeaua națională: corelarea dintre cercetarea energetică (<em>Astra Vortex</em>), logistica de transport (<em>Colossus Infra</em>) și economia digitală (<em>Expocraft</em>).
+                    </p>
+                    <button class="expand-btn" onclick="toggleDetails('eco-det-2')">Vezi sinergia intersectorială ▼</button>
+                    <div id="eco-det-2" class="extra-details">
+                        <p>Energia produsă la cost redus susține uzinele autonome; infrastructura modernă reduce timpii de transport; iar ecosistemul digital optimizează alocarea resurselor în timp real.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Ambele planșe -->
+        <div id="eco-ambele" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Model Economic.png" alt="Model Economic" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Model Economic I</h3>
+                        <p class="card-text">Fundamentele economiei naționale și autonomia resurselor.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Model Economic 2.png" alt="Model Economic 2" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Model Economic II</h3>
+                        <p class="card-text">Fluxurile strategice și integrarea sectoarelor cheie.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	<!-- ===== SECȚIUNEA 5: ASTRA VORTEX (CERCETARE, INDUSTRIE & ENERGIE) ===== -->
+    <section id="astra-vortex" class="section">
+        <div class="section-header">
+            <div class="brand-logo-box" onclick="openLightbox('Astra Vortex 5.jpeg', 'Emblema Oficială Astra Vortex')">
+                <img src="Astra Vortex 5.jpeg" alt="Emblema Oficială Astra Vortex">
+            </div>
+            <span class="section-tag">Brațul Tehnologic & Energetic • Pilonul IV</span>
+            <h2 class="section-title">Astra Vortex</h2>
+            <p class="section-desc">
+                Conglomeratul strategic de cercetare, industrie autonomă, energie și tehnologie aerospațială al Statului Național Regal Imperial Român.
+            </p>
+        </div>
+
+        <!-- Tab-uri interactive -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="openTab(event, 'av-toate', 'astra-vortex')">Toate Obiectivele (6)</button>
+            <button class="tab-btn" onclick="openTab(event, 'av-energie', 'astra-vortex')">Energie & Industrie</button>
+            <button class="tab-btn" onclick="openTab(event, 'av-comanda', 'astra-vortex')">Comandă & Aerospațial</button>
+        </div>
+
+        <!-- Tab 1: Toate cele 6 imagini Astra Vortex -->
+        <div id="av-toate" class="tab-panel active">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Astra Vortex 1.jpeg" alt="Astra Vortex 1 — Sediul Central" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">1. Sediul Central Astra Vortex</h3>
+                        <p class="card-text">Complexul administrativ și de cercetare avansată.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Astra Vortex 2.jpeg" alt="Astra Vortex 2 — Reactorul Strategic" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">2. Reactorul & Nucleul Energetic</h3>
+                        <p class="card-text">Sursa principală de energie strategică a Regatului.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Astra Vortex 3.jpeg" alt="Astra Vortex 3 — Uzina Autonomă" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">3. Uzina Autonomă de Producție</h3>
+                        <p class="card-text">Linii robotizate pentru drone, sisteme tactice și echipamente industriale.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Astra Vortex 4.jpeg" alt="Astra Vortex 4 — Departamentul Strategic de Economie și Energie" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">4. Centrul de Economie & Energie</h3>
+                        <p class="card-text">Monitorizarea holografică a rețelei economice și energetice 2050.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Astra Vortex 5.jpeg" alt="Astra Vortex 5 — Emblema Oficială" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">5. Emblema Oficială</h3>
+                        <p class="card-text">Sigla oficială: Cercetare • Industrie • Energie (2050).</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Astra Vortex 6.jpeg" alt="Astra Vortex 6 — Complexul Aerospațial" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">6. Baza de Lansare Aerospațială</h3>
+                        <p class="card-text">Complexul de lansare strategică și tehnologie orbitală.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Energie & Industrie -->
+        <div id="av-energie" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Astra Vortex 2.jpeg" alt="Astra Vortex 2" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Reactorul & Nucleul Energetic</h3>
+                        <p class="card-text">Infrastructură energetică de înaltă eficiență pentru autonomia națională.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Astra Vortex 3.jpeg" alt="Astra Vortex 3" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Uzina Autonomă de Producție</h3>
+                        <p class="card-text">Asamblare robotizată și inginerie de precizie în flux continuu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Comandă & Aerospațial -->
+        <div id="av-comanda" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Astra Vortex 4.jpeg" alt="Astra Vortex 4" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Centrul de Economie & Energie</h3>
+                        <p class="card-text">Coordonare națională a fluxurilor energetice și industriale.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Astra Vortex 6.jpeg" alt="Astra Vortex 6" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Baza de Lansare Aerospațială</h3>
+                        <p class="card-text">Programul spațial suveran al celui de-al Doilea Regat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel" style="text-align: center;">
+            <h3>Rolul Astra Vortex în Arhitectura 2050</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Asigură independența energetică, superioritatea industrială și accesul strategic la tehnologia aerospațială.</p>
+            <button class="expand-btn" onclick="toggleDetails('av-stats')">Vezi indicatorii strategici ▼</button>
+            <div id="av-stats" class="extra-details">
+                <div class="info-grid">
+                    <div class="stat-box">
+                        <span class="stat-value">100%</span>
+                        <span class="stat-label">Automatizare Industrială Țintă</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">24/7</span>
+                        <span class="stat-label">Monitorizare Rețea Energetică</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">Orbital</span>
+                        <span class="stat-label">Capacitate Aerospațială Proprie</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	<!-- ===== SECȚIUNEA 6: COLOSSUS INFRA (DRUMURI, PODURI & MAGISTRALE) ===== -->
+    <section id="colossus-infra" class="section">
+        <div class="section-header">
+            <div class="brand-logo-box" onclick="openLightbox('Colossus Infra 5.jpeg', 'Emblema Oficială Colossus Infra')">
+                <img src="Colossus Infra 5.jpeg" alt="Emblema Oficială Colossus Infra">
+            </div>
+            <span class="section-tag">Infrastructură & Conectivitate • Pilonul V</span>
+            <h2 class="section-title">Colossus Infra</h2>
+            <p class="section-desc">
+                Constructorul național de autostrăzi imperiale, megapoduri, tuneluri montane și magistrale feroviare de mare viteză pentru Al Doilea Regat al României.
+            </p>
+        </div>
+
+        <!-- Tab-uri interactive -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="openTab(event, 'ci-toate', 'colossus-infra')">Toate Proiectele (6)</button>
+            <button class="tab-btn" onclick="openTab(event, 'ci-rutier', 'colossus-infra')">Rutier & Poduri</button>
+            <button class="tab-btn" onclick="openTab(event, 'ci-feroviar', 'colossus-infra')">Feroviar & Comandă</button>
+        </div>
+
+        <!-- Tab 1: Toate cele 6 imagini Colossus Infra -->
+        <div id="ci-toate" class="tab-panel active">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Colossus Infra 1.jpeg" alt="Colossus Infra 1 — Coridorul Carpatic (Autostrada Regală A100)" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">1. Coridorul Carpatic (A100)</h3>
+                        <p class="card-text">Autostradă suspendată pe mai multe niveluri și viaducte traversând Carpații.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Colossus Infra 2.jpeg" alt="Colossus Infra 2 — Megapodul Strategic" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">2. Megapodul Strategic Colossus</h3>
+                        <p class="card-text">Traversare monumentală mixtă rutieră și feroviară peste fluviu.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Colossus Infra 3.jpeg" alt="Colossus Infra 3 — Șantierul Autonom" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">3. Șantierul Autonom</h3>
+                        <p class="card-text">Excavații, tuneluri și cartografiere 3D cu utilaje grele autonome și drone.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Colossus Infra 4.jpeg" alt="Colossus Infra 4 — Gara Centrală Imperială" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">4. Magistrala de Mare Viteză (2050)</h3>
+                        <p class="card-text">Gara Centrală Imperială — conexiune rapidă București – Chișinău – Cernăuți.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Colossus Infra 5.jpeg" alt="Colossus Infra 5 — Emblema Oficială" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">5. Emblema Oficială</h3>
+                        <p class="card-text">Sigla oficială: Drumuri • Poduri • Magistrale (2050).</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Colossus Infra 6.jpeg" alt="Colossus Infra 6 — Centrul de Control al Infrastructurii Naționale" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">6. Centrul de Control Național</h3>
+                        <p class="card-text">Monitorizare în timp real a traficului, podurilor și magistralelor Regatului.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Rutier & Poduri -->
+        <div id="ci-rutier" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Colossus Infra 1.jpeg" alt="Colossus Infra 1" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Coridorul Carpatic (A100)</h3>
+                        <p class="card-text">Arteră rutieră de mare capacitate cu panouri solare integrate.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Colossus Infra 2.jpeg" alt="Colossus Infra 2" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Megapodul Strategic</h3>
+                        <p class="card-text">Structură suspendată de înaltă rezistență cu benzi multimodale.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Colossus Infra 3.jpeg" alt="Colossus Infra 3" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Șantierul Autonom</h3>
+                        <p class="card-text">Execuție accelerată prin roboți de construcții și monitorizare prin drone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Feroviar & Comandă -->
+        <div id="ci-feroviar" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Colossus Infra 4.jpeg" alt="Colossus Infra 4" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Gara Centrală Imperială</h3>
+                        <p class="card-text">Nod feroviar de mare viteză pentru legături interregionale.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Colossus Infra 6.jpeg" alt="Colossus Infra 6" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Centrul de Control Național</h3>
+                        <p class="card-text">Dispecerat centralizat pentru logistică și siguranța traficului.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel" style="text-align: center;">
+            <h3>Obiectivele Colossus Infra până în 2050</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Conectarea rapidă a tuturor provinciilor istorice prin rețele rutiere și feroviare de ultimă generație.</p>
+            <button class="expand-btn" onclick="toggleDetails('ci-stats')">Vezi indicatorii de infrastructură ▼</button>
+            <div id="ci-stats" class="extra-details">
+                <div class="info-grid">
+                    <div class="stat-box">
+                        <span class="stat-value">A100</span>
+                        <span class="stat-label">Coridorul Carpatic Transversal</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">98.4%</span>
+                        <span class="stat-label">Eficiență Logistică Monitorizată</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">Maglev</span>
+                        <span class="stat-label">Magistrala București – Chișinău – Cernăuți</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	<!-- ===== SECȚIUNEA 7: TEHNOLOGIE & INVENȚII ===== -->
+    <section id="tehnologie" class="section">
+        <div class="section-header">
+            <span class="section-tag">Inovație & Evoluție Tehnică • Pilonul VI</span>
+            <h2 class="section-title">Tehnologie & Invenții</h2>
+            <p class="section-desc">
+                De la bazele tehnologiei istorice până la invențiile futuriste ale Statului Național Regal Imperial Român. Folosește tab-urile pentru a compara moștenirea tehnică cu prototipurile viitorului.
+            </p>
+        </div>
+
+        <!-- Tab-uri interactive -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="openTab(event, 'teh-toate', 'tehnologie')">Toate Planșele (4)</button>
+            <button class="tab-btn" onclick="openTab(event, 'teh-istoric', 'tehnologie')">Tehnologie Istorică</button>
+            <button class="tab-btn" onclick="openTab(event, 'teh-inventii', 'tehnologie')">Invenții Moderne (3)</button>
+        </div>
+
+        <!-- Tab 1: Toate cele 4 imagini -->
+        <div id="teh-toate" class="tab-panel active">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Tehnologie ISTORICA.png" alt="Tehnologie ISTORICA" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Tehnologie Istorică</h3>
+                        <p class="card-text">Arhiva evoluției inginerești și a fundațiilor tehnice ale civilizației.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Inventie.png" alt="Invenție — Prototip I" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Invenția I</h3>
+                        <p class="card-text">Concept tehnologic avansat și aplicații în infrastructură și industrie.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Inventie (2).png" alt="Invenție (2) — Prototip II" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Invenția II</h3>
+                        <p class="card-text">Sistem experimental proiectat pentru eficiență energetică și automatizare.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Inventie (3).png" alt="Invenție (3) — Prototip III" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Invenția III</h3>
+                        <p class="card-text">Inovație strategică cu impact global asupra comunicațiilor și apărării.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Tehnologie Istorică -->
+        <div id="teh-istoric" class="tab-panel">
+            <div class="card" style="max-width: 900px; margin: 0 auto;">
+                <img src="Tehnologie ISTORICA.png" alt="Tehnologie ISTORICA" style="height: auto; max-height: 540px; object-fit: contain; background: #070a10;" onclick="openLightbox(this.src, this.alt)">
+                <div class="card-body">
+                    <h3 class="card-title">Moștenirea Tehnologiei Istorice</h3>
+                    <p class="card-text">
+                        Înțelegerea principiilor mecanice și inginerești din trecut stă la baza inovațiilor suverane dezvoltate în cadrul <em>Astra Vortex</em> și <em>Colossus Infra</em>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Invenții Moderne -->
+        <div id="teh-inventii" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Inventie.png" alt="Invenție I" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Invenția I</h3>
+                        <p class="card-text">Prototipul principal de cercetare aplicată.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Inventie (2).png" alt="Invenție II" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Invenția II</h3>
+                        <p class="card-text">Dezvoltare secundară pentru sisteme energetice și industriale.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Inventie (3).png" alt="Invenție III" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Invenția III</h3>
+                        <p class="card-text">Tehnologie avansată de rețea și protecție strategică.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel" style="text-align: center;">
+            <h3>Ciclul de Cercetare & Brevetare</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Fiecare invenție trece prin verificare științifică, simulare digitală și integrare industrială.</p>
+            <button class="expand-btn" onclick="toggleDetails('teh-det')">Vezi etapele de dezvoltare ▼</button>
+            <div id="teh-det" class="extra-details">
+                <p>1. Concept & Documentare Istorică → 2. Simulare în laboratoarele <em>Astra Vortex</em> → 3. Prototipare industrială → 4. Integrare în infrastructura națională.</p>
+            </div>
+        </div>
+    </section>
+	<!-- ===== SECȚIUNEA 8: ISTORIE & RĂZBOIUL REGIONAL ===== -->
+    <section id="istorie" class="section">
+        <div class="section-header">
+            <span class="section-tag">Arhiva Istorică & Militară • Pilonul VII</span>
+            <h2 class="section-title">Istorie & Războiul Regional</h2>
+            <p class="section-desc">
+                Contextul istoric și conflictul regional care au dus la consolidarea suverană a Statului Național Regal Imperial Român și la trasarea noii arhitecturi de securitate.
+            </p>
+        </div>
+
+        <!-- Tab-uri interactive -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="openTab(event, 'ist-harta', 'istorie')">Planșa Războiului Regional</button>
+            <button class="tab-btn" onclick="openTab(event, 'ist-cronologie', 'istorie')">Cronologie & Etape</button>
+            <button class="tab-btn" onclick="openTab(event, 'ist-factiuni', 'istorie')">Facțiuni & Doctrină</button>
+        </div>
+
+        <!-- Tab 1: Imaginea Razboiul Regional.jpeg -->
+        <div id="ist-harta" class="tab-panel active">
+            <div class="card" style="max-width: 960px; margin: 0 auto;">
+                <img src="Razboiul Regional.jpeg" alt="Războiul Regional — Arhiva Conflictului" style="height: auto; max-height: 540px; object-fit: contain; background: #070a10;" onclick="openLightbox(this.src, this.alt)">
+                <div class="card-body">
+                    <h3 class="card-title">Arhiva Războiului Regional</h3>
+                    <p class="card-text">
+                        Documentația vizuală a confruntării strategice regionale, marcând trecerea de la fragmentarea geopolitică la unificarea și consolidarea celui de-al Doilea Regat al României.
+                    </p>
+                    <button class="expand-btn" onclick="toggleDetails('ist-det-1')">Vezi consecințele strategice ▼</button>
+                    <div id="ist-det-1" class="extra-details">
+                        <p>Experiența conflictului a accelerat industrializarea autonomă (<em>Astra Vortex</em>), construirea magistralelor de transport militar și civil (<em>Colossus Infra</em>) și modernizarea completă a sistemului de comandă și apărare națională.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Cronologie -->
+        <div id="ist-cronologie" class="tab-panel">
+            <div class="info-panel" style="max-width: 960px; margin: 0 auto;">
+                <h3>Etapele Principale ale Conflictului & Reconstrucției</h3>
+                <div class="info-grid">
+                    <div class="stat-box">
+                        <span class="stat-value">Faza I</span>
+                        <span class="stat-label">Declanșarea Crizei Regionale & Mobilizarea</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">Faza II</span>
+                        <span class="stat-label">Operațiuni Strategice & Securizarea Granițelor</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">Faza III</span>
+                        <span class="stat-label">Consolidarea Noului Regat & Pace Regională</span>
+                    </div>
+                </div>
+                <button class="expand-btn" onclick="toggleDetails('ist-det-2')">Vezi lecțiile istorice ▼</button>
+                <div id="ist-det-2" class="extra-details">
+                    <p>Lecția centrală a arhivei istorice este necesitatea autosuficienței energetice, a unei industrii de apărare proprii și a unei rețele de infrastructură capabile să susțină logistica națională în orice scenariu.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Facțiuni & Doctrină -->
+        <div id="ist-factiuni" class="tab-panel">
+            <div class="gallery-grid" style="max-width: 960px; margin: 0 auto;">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Forțele Regal-Imperiale</h3>
+                        <p class="card-text">Armata națională reorganizată pe principii de mobilitate strategică, tehnologie avansată și coordonare digitală centralizată.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title">Facțiuni Regionale & Șoimii Negri</h3>
+                        <p class="card-text">Structurile și grupările tactice consemnate în arhiva conflictului regional, implicate în teatrul de operațiuni și stabilizarea post-conflict.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	<!-- ===== SECȚIUNEA 9: HĂRȚI & VIZIUNEA 2050 (GEOPOLITICĂ) ===== -->
+    <section id="harti" class="section">
+        <div class="section-header">
+            <span class="section-tag">Geopolitică & Teritoriu • Pilonul VIII</span>
+            <h2 class="section-title">Hărți & Viziunea 2050</h2>
+            <p class="section-desc">
+                Proiecțiile teritoriale, rețelele strategice și noua arhitectură geopolitică a Europei pentru orizontul anului 2050. Comută între cele trei hărți oficiale sau apasă pe imagine pentru zoom.
+            </p>
+        </div>
+
+        <!-- Tab-uri interactive -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="openTab(event, 'map-ro', 'harti')">România Mare 2050</button>
+            <button class="tab-btn" onclick="openTab(event, 'map-ue', 'harti')">Uniunea Europeană 2050</button>
+            <button class="tab-btn" onclick="openTab(event, 'map-emp', 'harti')">Harta EMP</button>
+            <button class="tab-btn" onclick="openTab(event, 'map-toate', 'harti')">Toate Hărțile (3)</button>
+        </div>
+
+        <!-- Tab 1: Romania Mare 2050.jpeg -->
+        <div id="map-ro" class="tab-panel active">
+            <div class="card" style="max-width: 1000px; margin: 0 auto;">
+                <img src="Romania Mare 2050.jpeg" alt="România Mare 2050" style="height: auto; max-height: 560px; object-fit: contain; background: #070a10;" onclick="openLightbox(this.src, this.alt)">
+                <div class="card-body">
+                    <h3 class="card-title">România Mare 2050</h3>
+                    <p class="card-text">
+                        Harta strategică a celui de-al Doilea Regat al României, integrând marile coridoare de transport <em>Colossus Infra</em>, nodurile energetice <em>Astra Vortex</em> și provinciile istorice conectate digital.
+                    </p>
+                    <button class="expand-btn" onclick="toggleDetails('map-det-ro')">Vezi datele geopolitice ▼</button>
+                    <div id="map-det-ro" class="extra-details">
+                        <div class="info-grid">
+                            <div class="stat-box">
+                                <span class="stat-value">Axa A100</span>
+                                <span class="stat-label">Coridorul Carpatic & Magistralele Regionale</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value">Poli Urbani</span>
+                                <span class="stat-label">București, Cluj, Iași, Chișinău, Cernăuți, Constanța</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value">2050</span>
+                                <span class="stat-label">Integrare Completă Teritorială & Energetică</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Uniunea Europeana 2050.jpeg -->
+        <div id="map-ue" class="tab-panel">
+            <div class="card" style="max-width: 1000px; margin: 0 auto;">
+                <img src="Uniunea Europeana 2050.jpeg" alt="Uniunea Europeană 2050" style="height: auto; max-height: 560px; object-fit: contain; background: #070a10;" onclick="openLightbox(this.src, this.alt)">
+                <div class="card-body">
+                    <h3 class="card-title">Uniunea Europeană 2050</h3>
+                    <p class="card-text">
+                        Contextul continental și noua arhitectură de alianțe, comerț și securitate din Europa Centrală și de Est până în anul 2050.
+                    </p>
+                    <button class="expand-btn" onclick="toggleDetails('map-det-ue')">Vezi rolul strategic al României ▼</button>
+                    <div id="map-det-ue" class="extra-details">
+                        <p>România acționează ca nod energetic, logistic și de securitate la Marea Neagră și Gurile Dunării, conectând Europa Centrală cu coridoarele estice și balcanice.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Harta EMP.png -->
+        <div id="map-emp" class="tab-panel">
+            <div class="card" style="max-width: 1000px; margin: 0 auto;">
+                <img src="Harta EMP.png" alt="Harta EMP" style="height: auto; max-height: 560px; object-fit: contain; background: #070a10;" onclick="openLightbox(this.src, this.alt)">
+                <div class="card-body">
+                    <h3 class="card-title">Harta EMP</h3>
+                    <p class="card-text">
+                        Harta rețelelor și a proiecției strategice EMP, evidențiind zonele de acoperire, nodurile de influență și conectivitatea globală.
+                    </p>
+                    <button class="expand-btn" onclick="toggleDetails('map-det-emp')">Vezi detalii despre rețea ▼</button>
+                    <div id="map-det-emp" class="extra-details">
+                        <p>Configurația globală a rețelei EMP permite monitorizarea coordonată a fluxurilor de date, energie și comunicații strategice.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Toate cele 3 hărți -->
+        <div id="map-toate" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Romania Mare 2050.jpeg" alt="România Mare 2050" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">România Mare 2050</h3>
+                        <p class="card-text">Proiecția teritorială și rețelele naționale.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Uniunea Europeana 2050.jpeg" alt="Uniunea Europeană 2050" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Uniunea Europeană 2050</h3>
+                        <p class="card-text">Viziunea continentală și alianțele strategice.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Harta EMP.png" alt="Harta EMP" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Harta EMP</h3>
+                        <p class="card-text">Acoperirea globală și nodurile de comunicație.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	<!-- ===== SECȚIUNEA 10: ECOSISTEMUL EXPOCRAFT ===== -->
+    <section id="expocraft" class="section">
+        <div class="section-header">
+            <span class="section-tag">Univers Digital & Comunitate • Pilonul IX</span>
+            <h2 class="section-title">Ecosistemul Expocraft</h2>
+            <p class="section-desc">
+                Platforma digitală, lumea virtuală și comunitatea creativă integrată în arhitectura Statului Național Regal Imperial Român. Explorează toate cele 6 planșe sau filtrează după categorie.
+            </p>
+        </div>
+
+        <!-- Tab-uri interactive -->
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="openTab(event, 'expo-toate', 'expocraft')">Toate Planșele (6)</button>
+            <button class="tab-btn" onclick="openTab(event, 'expo-lumi', 'expocraft')">Lumi & Construcție (1–3)</button>
+            <button class="tab-btn" onclick="openTab(event, 'expo-platforma', 'expocraft')">Platformă & Comunitate (4–6)</button>
+        </div>
+
+        <!-- Tab 1: Toate cele 6 imagini Expocraft -->
+        <div id="expo-toate" class="tab-panel active">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Expocraft 1.png" alt="Expocraft 1 — Universul Principal" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Expocraft 1</h3>
+                        <p class="card-text">Viziunea de ansamblu asupra universului digital Expocraft.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Expocraft 2.png" alt="Expocraft 2 — Arhitectură & Dezvoltare" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Expocraft 2</h3>
+                        <p class="card-text">Zonele de creație, construcție și simulare strategică.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Expocraft 3.png" alt="Expocraft 3 — Comunitate & Evenimente" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Expocraft 3</h3>
+                        <p class="card-text">Spațiul de colaborare al comunității în lumea virtuală.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Expocraft 4.png" alt="Expocraft 4 — Interfață & Servicii" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Expocraft 4</h3>
+                        <p class="card-text">Integrarea serviciilor digitale, media și educaționale.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Expocraft 5.png" alt="Expocraft 5 — Rețeaua & Ecosistemul" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Expocraft 5</h3>
+                        <p class="card-text">Conectivitatea dintre modulele și platformele Expocraft.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="Expocraft 6.png" alt="Expocraft 6 — Viitorul Digital 2050" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body">
+                        <h3 class="card-title">Expocraft 6</h3>
+                        <p class="card-text">Extinderea ecosistemului în orizontul anului 2050.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Lumi & Construcție (1–3) -->
+        <div id="expo-lumi" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Expocraft 1.png" alt="Expocraft 1" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body"><h3 class="card-title">Expocraft 1</h3></div>
+                </div>
+                <div class="card">
+                    <img src="Expocraft 2.png" alt="Expocraft 2" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body"><h3 class="card-title">Expocraft 2</h3></div>
+                </div>
+                <div class="card">
+                    <img src="Expocraft 3.png" alt="Expocraft 3" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body"><h3 class="card-title">Expocraft 3</h3></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Platformă & Comunitate (4–6) -->
+        <div id="expo-platforma" class="tab-panel">
+            <div class="gallery-grid">
+                <div class="card">
+                    <img src="Expocraft 4.png" alt="Expocraft 4" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body"><h3 class="card-title">Expocraft 4</h3></div>
+                </div>
+                <div class="card">
+                    <img src="Expocraft 5.png" alt="Expocraft 5" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body"><h3 class="card-title">Expocraft 5</h3></div>
+                </div>
+                <div class="card">
+                    <img src="Expocraft 6.png" alt="Expocraft 6" onclick="openLightbox(this.src, this.alt)">
+                    <div class="card-body"><h3 class="card-title">Expocraft 6</h3></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel" style="text-align: center;">
+            <h3>Ecosistemul Digital Integrat</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">Expocraft reunește comunitatea, educația, divertismentul și simulările strategice sub o singură identitate digitală.</p>
+            <button class="expand-btn" onclick="toggleDetails('expo-det')">Vezi modulele ecosistemului ▼</button>
+            <div id="expo-det" class="extra-details">
+                <div class="info-grid">
+                    <div class="stat-box">
+                        <span class="stat-value">Expocraft Games</span>
+                        <span class="stat-label">Lumi Virtuale & Simulări</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">Expocraft TV</span>
+                        <span class="stat-label">Streaming & Comunicare</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">Expopedia</span>
+                        <span class="stat-label">Enciclopedie & Arhivă Digitală</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer style="text-align: center; padding: 2.5rem 1.5rem; border-top: 1px solid var(--border-subtle); background: rgba(7, 10, 16, 0.95); color: var(--text-muted); font-size: 0.88rem;">
+        <p style="color: var(--gold-bright); font-weight: 700; letter-spacing: 1px; margin-bottom: 0.4rem;">
+            STATUL NAȚIONAL REGAL IMPERIAL ROMÂN — AL DOILEA REGAT AL ROMÂNIEI
+        </p>
+        <p>Portal Oficial • Viziunea 2050 • Toate cele 46 de planșe și arhive vizuale integrate</p>
+        <p style="margin-top: 0.75rem;">
+            <a href="#acasa" style="color: var(--cyan); text-decoration: none; font-weight: 600;">↑ Înapoi sus</a>
+        </p>
+    </footer>
+
+    <!-- ===== LIGHTBOX (FEREASTRĂ ZOOM) ===== -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Închide">&times;</button>
+        <img id="lightbox-img" src="" alt="Zoom imagine">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <!-- ===== JAVASCRIPT INTERACTIV ===== -->
+    <script>
+        // Comutare Tab-uri în cadrul unei secțiuni
+        function openTab(evt, panelId, sectionId) {
+            const section = document.getElementById(sectionId);
+            if (!section) return;
+
+            const panels = section.querySelectorAll('.tab-panel');
+            panels.forEach(panel => panel.classList.remove('active'));
+
+            const buttons = section.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            const targetPanel = document.getElementById(panelId);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+            if (evt && evt.currentTarget) {
+                evt.currentTarget.classList.add('active');
+            }
+        }
+
+        // Deschidere / Închidere panouri cu detalii extra
+        function toggleDetails(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.classList.toggle('open');
+        }
+
+        // Lightbox (Zoom pe imagine)
+        function openLightbox(src, caption) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const cap = document.getElementById('lightbox-caption');
+            img.src = src;
+            cap.textContent = caption || '';
+            lb.classList.add('open');
+        }
+
+        function closeLightbox(event) {
+            const lb = document.getElementById('lightbox');
+            if (event.target === lb || event.target.classList.contains('lightbox-close')) {
+                lb.classList.remove('open');
+            }
+        }
+
+        // Închidere Lightbox cu tasta Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                document.getElementById('lightbox').classList.remove('open');
+            }
+        });
+    </script>
+
+</body>
+</html>
+<!-- ===== EXTENSIE: FIȘE TEHNICE & INFORMAȚII DETALIATE PENTRU IMAGINI ===== -->
+    <style>
+        .auto-details-box {
+            margin-top: 0.65rem;
+            padding: 0.7rem 0.85rem;
+            background: rgba(7, 10, 16, 0.75);
+            border: 1px solid rgba(0, 212, 255, 0.25);
+            border-left: 3px solid var(--cyan);
+            border-radius: 6px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+        .auto-details-box strong {
+            color: var(--gold-bright);
+        }
+        .auto-meta-tag {
+            display: inline-block;
+            margin-top: 0.45rem;
+            padding: 0.15rem 0.5rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--cyan);
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.35);
+            border-radius: 4px;
+        }
+        .lightbox-extra {
+            max-width: 820px;
+            margin-top: 0.45rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+            line-height: 1.45;
+        }
+    </style>
+
+    <script>
+        // Baza de date cu informații detaliate pentru imagini (cheia = numele exact al fișierului)
+        const IMAGE_DETAILS = {
+            "Comunitate.png": {
+                tag: "Identitate • 2050",
+                info: "Reprezentarea oficială a comunității Expo-Intercom Popularis și a cetățenilor Statului Național Regal Imperial Român, uniți sub viziunea suverană a anului 2050."
+            },
+            "Organizarea Sistemului.png": {
+                tag: "Arhitectură de Stat",
+                info: "Harta instituțională completă: corelarea dintre Conducerea Regal-Imperială, Consiliul Suprem, ministerele executive și brațele strategice (Astra Vortex, Colossus Infra, Expocraft)."
+            },
+            "Organizare.png": {
+                tag: "Administrație",
+                info: "Distribuția funcțională a departamentelor centrale și regionale, cu linii clare de responsabilitate și raportare digitală continuă."
+            },
+            "Organizare (2).png": {
+                tag: "Flux Decizional",
+                info: "Ierarhia operațională și traseul deciziilor strategice: de la analiza tehnică și validarea în Consiliu până la execuția rapidă în teren."
+            },
+            "Model Economic.png": {
+                tag: "Economie Suverană",
+                info: "Pilonii economici de bază: valorificarea internă a resurselor, independența energetică, automatizarea industrială și reinvestirea profitului în infrastructură."
+            },
+            "Model Economic 2.png": {
+                tag: "Fluxuri Strategice",
+                info: "Sinergia intersectorială dintre producția energetică Astra Vortex, logistica Colossus Infra și serviciile digitale Expocraft."
+            },
+            "Astra Vortex 1.jpeg": {
+                tag: "Cercetare & Comandă",
+                info: "Sediul central Astra Vortex — complex administrativ, laboratoare de fizică aplicată și coordonare a programelor industriale de vârf."
+            },
+            "Astra Vortex 2.jpeg": {
+                tag: "Energie Strategică",
+                info: "Reactorul și nucleul energetic proiectat pentru a furniza energie stabilă, curată și de mare putere către întreaga rețea națională."
+            },
+            "Astra Vortex 3.jpeg": {
+                tag: "Industrie Autonomă",
+                info: "Uzina robotizată destinată producției de serie pentru sisteme tactice, drone autonome, echipamente energetice și componente industriale."
+            },
+            "Astra Vortex 4.jpeg": {
+                tag: "Monitorizare 24/7",
+                info: "Departamentul Strategic de Economie și Energie — centru de comandă holografic pentru echilibrarea consumului și producției în timp real."
+            },
+            "Astra Vortex 5.jpeg": {
+                tag: "Emblemă Oficială",
+                info: "Însemnul oficial Astra Vortex reprezentând cei trei piloni: Cercetare • Industrie • Energie (Orizont 2050)."
+            },
+            "Astra Vortex 6.jpeg": {
+                tag: "Aerospațial",
+                info: "Complexul de lansare aerospațială pentru sateliți naționali de comunicații, observație strategică și cercetare orbitală."
+            },
+            "Colossus Infra 1.jpeg": {
+                tag: "Autostrada A100",
+                info: "Coridorul Carpatic — autostradă suspendată pe mai multe niveluri, viaducte de mare altitudine și panouri solare integrate."
+            },
+            "Colossus Infra 2.jpeg": {
+                tag: "Megapod Strategic",
+                info: "Traversare monumentală mixtă (rutieră și feroviară) proiectată pentru rezistență maximă și capacitate ridicată de transport."
+            },
+            "Colossus Infra 3.jpeg": {
+                tag: "Construcții Autonome",
+                info: "Șantier de înaltă tehnologie cu utilaje grele autonome, escavări rapide de tuneluri și cartografiere 3D realizată prin drone."
+            },
+            "Colossus Infra 4.jpeg": {
+                tag: "Magistrala 2050",
+                info: "Gara Centrală Imperială — nod feroviar de mare viteză (Maglev) conectând rapid București, Chișinău și Cernăuți."
+            },
+            "Colossus Infra 5.jpeg": {
+                tag: "Emblemă Oficială",
+                info: "Însemnul oficial Colossus Infra simbolizând conectivitatea națională: Drumuri • Poduri • Magistrale (2050)."
+            },
+            "Colossus Infra 6.jpeg": {
+                tag: "Dispecerat Național",
+                info: "Centrul de Control al Infrastructurii Naționale — monitorizare live a traficului, siguranței podurilor și fluxurilor logistice (eficiență 98.4%)."
+            },
+            "Tehnologie ISTORICA.png": {
+                tag: "Arhivă Tehnică",
+                info: "Documentarea evoluției inginerești istorice care a servit drept fundație pentru invențiile moderne și suverane ale Regatului."
+            },
+            "Inventie.png": {
+                tag: "Prototip I",
+                info: "Primul concept major de inovație aplicată, cu utilizări directe în modernizarea infrastructurii și a liniilor industriale."
+            },
+            "Inventie (2).png": {
+                tag: "Prototip II",
+                info: "Sistem experimental orientat spre eficiență energetică superioară, recuperare termică și automatizare avansată."
+            },
+            "Inventie (3).png": {
+                tag: "Prototip III",
+                info: "Tehnologie strategică pentru protecția comunicațiilor, rețelele de date și securitatea națională."
+            },
+            "Razboiul Regional.jpeg": {
+                tag: "Arhivă Istorică",
+                info: "Documentația vizuală a conflictului regional care a determinat reorganizarea strategică și consolidarea celui de-al Doilea Regat."
+            },
+            "Romania Mare 2050.jpeg": {
+                tag: "Geopolitică 2050",
+                info: "Proiecția teritorială și de infrastructură a României Mari 2050, unind provinciile istorice prin autostrăzi, magistrale și noduri digitale."
+            },
+            "Uniunea Europeana 2050.jpeg": {
+                tag: "Viziune Continentală",
+                info: "Noua hartă a Europei 2050 și poziționarea strategică a României ca pol de securitate și energie la Marea Neagră."
+            },
+            "Harta EMP.png": {
+                tag: "Rețea Globală",
+                info: "Harta acoperirii și a nodurilor strategice EMP pentru monitorizarea comunicațiilor și a fluxurilor globale."
+            }
+        };
+
+        // Adaugă automat caseta cu informații detaliate în carduri (fără să modifice HTML-ul vechi)
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.card img').forEach(function (img) {
+                const src = img.getAttribute('src') || '';
+                const data = IMAGE_DETAILS[src];
+                if (!data) return;
+
+                const body = img.parentElement.querySelector('.card-body');
+                if (!body || body.querySelector('.auto-details-box')) return;
+
+                const box = document.createElement('div');
+                box.className = 'auto-details-box';
+                box.innerHTML = '<strong>Fișă informativă:</strong> ' + data.info +
+                                '<br><span class="auto-meta-tag">' + data.tag + '</span>';
+                body.appendChild(box);
+            });
+
+            // Adaugă suport pentru descriere detaliată și în Lightbox (Zoom)
+            const lb = document.getElementById('lightbox');
+            if (lb && !document.getElementById('lightbox-extra')) {
+                const extra = document.createElement('div');
+                extra.id = 'lightbox-extra';
+                extra.className = 'lightbox-extra';
+                lb.appendChild(extra);
+            }
+        });
+
+        // Extinde funcția openLightbox existentă fără să o șteargă
+        const _originalOpenLightbox = window.openLightbox;
+        window.openLightbox = function (src, caption) {
+            if (typeof _originalOpenLightbox === 'function') {
+                _originalOpenLightbox(src, caption);
+            }
+            const extra = document.getElementById('lightbox-extra');
+            if (extra) {
+                const data = IMAGE_DETAILS[src];
+                extra.textContent = data ? (data.tag + ' — ' + data.info) : '';
+            }
+        };
+    </script>
